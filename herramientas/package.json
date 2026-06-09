@@ -1,0 +1,11 @@
+{
+  "name": "viajes-herramientas",
+  "version": "0.1.0",
+  "description": "Herramientas de busqueda de viajes via SerpApi (vuelos, hoteles, lugares, eventos)",
+  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "vuelos": "node buscar-vuelos.js",
+    "hoteles": "node buscar-hoteles.js"
+  }
+}

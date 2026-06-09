@@ -1,0 +1,18 @@
+# ── Secrets — never commit ──
+.env
+**/.env
+*.local
+.env.local
+
+# ── Node ──
+node_modules/
+*.log
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+
+# ── Your own trip folders (optional): keep them private if you want ──
+# Each trip lives in its own folder at the repo root (e.g. iceland-2026/).
+# Uncomment to ignore them:
+# /[a-z]*-20*/

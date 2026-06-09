@@ -1,0 +1,140 @@
+/* ============================================================
+   estilo-viaje.css — tema "noche / aurora" para informes de viaje
+   Usado por la skill resumen-viaje con pandoc + WeasyPrint.
+   Mantiene el comportamiento de tablas de createPDF (table-layout: fixed,
+   ancho de columnas por proporción de guiones en el separador).
+   ============================================================ */
+
+@page {
+  size: A4;
+  margin: 1.9cm 1.55cm 1.9cm 1.55cm;
+  @bottom-left   { content: "Asistente de Viajes"; font-size: 7.5pt; color: #9fb0bf; font-family: "Helvetica Neue", Arial, sans-serif; }
+  @bottom-center { content: "Plan de viaje a medida"; font-size: 7.5pt; color: #9fb0bf; font-family: "Helvetica Neue", Arial, sans-serif; }
+  @bottom-right  { content: counter(page); font-size: 8.5pt; color: #5b7488; font-family: "Helvetica Neue", Arial, sans-serif; }
+}
+/* La portada (página 1) va a sangre completa, sin márgenes ni pie */
+@page :first { margin: 0; }
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 10.3pt;
+  line-height: 1.55;
+  color: #21303d;
+}
+header#title-block-header { display: none; }
+
+/* ----------------------------- PORTADA ----------------------------- */
+.cover {
+  height: 296mm;
+  box-sizing: border-box;
+  padding: 36mm 24mm 20mm 24mm;
+  background: linear-gradient(158deg, #061425 0%, #0a2940 36%, #0e4a4f 68%, #16624f 100%);
+  color: #eaf3f1;
+  position: relative;
+  break-after: page;
+}
+.cover .kicker {
+  font-size: 10.5pt; letter-spacing: 3.5pt; text-transform: uppercase;
+  color: #5fe0a6; font-weight: 700; margin-bottom: 11mm;
+}
+.cover .title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 40pt; line-height: 1.05; font-weight: 700;
+  color: #ffffff; margin: 0 0 7mm 0;
+}
+.cover .subtitle { font-size: 14pt; color: #bfe9d8; font-style: italic; margin-bottom: 15mm; }
+.cover .rule { width: 62mm; height: 3px;
+  background: linear-gradient(90deg, #5fe0a6 0%, #6db8ff 50%, #9b8cff 100%); margin: 0 0 13mm 0; }
+.cover .meta { font-size: 11.5pt; line-height: 1.95; color: #dbeee8; }
+.cover .meta b { color: #ffffff; }
+.cover .foot {
+  position: absolute; bottom: 16mm; left: 24mm; right: 24mm;
+  font-size: 8.6pt; color: #8fb6c0;
+  border-top: 1px solid rgba(255,255,255,0.18); padding-top: 4mm;
+}
+
+/* ----------------------------- TÍTULOS ----------------------------- */
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19.5pt; font-weight: 700; color: #0c2c46;
+  margin: 22pt 0 10pt; padding-bottom: 5pt;
+  border-bottom: 2.5px solid #2fbf87; page-break-after: avoid;
+}
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14.5pt; font-weight: 700; color: #114a4a;
+  margin: 17pt 0 7pt; padding-bottom: 3pt;
+  border-bottom: 1px solid #cfe0d9; page-break-after: avoid;
+}
+h3 { font-size: 12.5pt; font-weight: 700; color: #15506a; margin: 13pt 0 5pt; page-break-after: avoid; }
+h4 { font-size: 11pt; font-weight: 700; color: #1d6b53; margin: 9pt 0 4pt; page-break-after: avoid; }
+
+p { margin: 0 0 7pt; }
+ul, ol { margin: 0 0 7pt; padding-left: 17pt; }
+li { margin-bottom: 2.5pt; }
+a { color: #1f7a5a; text-decoration: none; border-bottom: 1px dotted #7bbfa6; }
+strong { color: #0c2c46; font-weight: 700; }
+em { color: #41525e; }
+
+/* ----------------------------- TABLAS ----------------------------- */
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 9pt 0 13pt; font-size: 8.9pt; page-break-inside: auto; }
+td, th { overflow-wrap: break-word; }
+thead { background: #0c2c46; color: #fff; }
+th { padding: 6pt 7pt; text-align: left; font-weight: 600; border: 1px solid #0c2c46; }
+td { padding: 5pt 7pt; border: 1px solid #d9e2ea; vertical-align: top; }
+tr:nth-child(even) { background: #f1f6f4; }
+tr { page-break-inside: avoid; }
+
+/* --------------------------- DÍA (tarjeta) -------------------------- */
+.day {
+  border: 1px solid #d7e4dd; border-left: 4px solid #2fbf87;
+  border-radius: 7px; background: #fbfdfc;
+  padding: 9pt 13pt 5pt; margin: 10pt 0; page-break-inside: avoid;
+}
+.day .dtag {
+  display: block; font-size: 8.4pt; color: #2c8c66; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .6pt; margin-bottom: 1pt;
+}
+.day h3 { margin: 0 0 5pt; color: #0c2c46; }
+.day p { margin-bottom: 4pt; }
+.day ul { margin-bottom: 5pt; }
+
+/* etiquetas de línea dentro del día */
+.lbl { font-weight: 700; color: #15506a; }
+.lbl-c { font-weight: 700; color: #1d6b53; }   /* comida */
+.lbl-a { font-weight: 700; color: #6a5acd; }   /* auroras */
+.lbl-h { font-weight: 700; color: #b06a1e; }   /* hotel */
+
+/* ----------------------------- AVISOS ------------------------------ */
+.tip, .warn, .note, .aurora, .destacado {
+  border-radius: 6px; padding: 8pt 12pt; margin: 9pt 0; font-size: 9.5pt; page-break-inside: avoid;
+}
+.tip    { background: #eaf6f0; border-left: 4px solid #2fbf87; }
+.aurora, .destacado { background: #edeefb; border-left: 4px solid #7b6cf0; }   /* caja "experiencia/dato clave" (genérica) */
+.warn   { background: #fdf3e6; border-left: 4px solid #e0a32b; }
+.note   { background: #eef3f8; border-left: 4px solid #3a82c4; }
+.tip p:last-child, .warn p:last-child, .note p:last-child, .aurora p:last-child, .destacado p:last-child { margin-bottom: 0; }
+.tip strong { color: #15724f; }
+.aurora strong, .destacado strong { color: #4a3fae; }
+.warn strong { color: #9a6a12; }
+
+/* ---- "Por qué" (decisiones fundamentadas) ---- */
+.why { background: #fff8ec; border-left: 4px solid #d99a2b; border-radius: 6px; padding: 7pt 12pt; margin: 8pt 0; font-size: 9.4pt; page-break-inside: avoid; }
+.why strong { color: #9a6a12; }
+.pq { font-weight: 700; color: #b06a1e; }
+.pq-ico { font-weight: 700; color: #b06a1e; }
+
+/* --------------------------- CHIPS / SELLOS ------------------------- */
+.michelin { background: #b01e2e; color: #fff; font-size: 7.4pt; font-weight: 700; padding: 1pt 5pt; border-radius: 8px; white-space: nowrap; }
+.local    { background: #1d6b53; color: #fff; font-size: 7.4pt; font-weight: 700; padding: 1pt 5pt; border-radius: 8px; white-space: nowrap; }
+.star     { background: #d99a2b; color: #fff; font-size: 7.4pt; font-weight: 700; padding: 1pt 5pt; border-radius: 8px; white-space: nowrap; }
+
+/* --------------------------- CAJA DESTACADA ------------------------ */
+.quick { background: #0c2c46; color: #eaf3f1; border-radius: 9px; padding: 13pt 17pt 9pt; margin: 12pt 0; font-size: 10pt; }
+.quick h2, .quick h3, .quick h4 { color: #fff; border: none; margin-top: 0; }
+.quick b, .quick strong { color: #fff; }
+.quick a { color: #8fe3c0; border-bottom-color: #2c8c66; }
+.quick ul { padding-left: 16pt; }
+
+blockquote { border-left: 3px solid #9ec7b8; margin: 9pt 0; padding: 6pt 14pt; background: #f5faf8; color: #41525e; font-style: italic; }
+hr { border: none; border-top: 1px solid #d4e0d9; margin: 15pt 0; }
